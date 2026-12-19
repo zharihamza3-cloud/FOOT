@@ -1,43 +1,36 @@
-# Pronostics foot – tous les matchs du monde
-
-Application web qui récupère **automatiquement** les matchs du monde entier (jour, demain, après-demain, ou n'importe quelle date) et affiche pour chacun un pronostic : probabilités de victoire/nul, score probable, buts attendus, plus de 2,5 buts, comparaison des équipes et buteurs probables.
-
-Aucune saisie ni mise à jour manuelle : les données viennent de l'API [API-Football](https://www.api-football.com/).
-
-## Installation (5 minutes)
-
-1. Crée un compte gratuit sur https://dashboard.api-football.com et copie ta clé API.
-2. Installe [Node.js](https://nodejs.org) version 20.6 ou plus récente.
-3. Dans ce dossier :
-   ```bash
-   npm install
-   cp .env.example .env     # puis colle ta clé dans .env
-   npm start
-   ```
-4. Ouvre http://localhost:3000
-
-## Mettre le site en ligne
-
-Héberge-le sur Render, Railway, Fly.io ou n'importe quel serveur Node :
-- commande de build : `npm install`
-- commande de démarrage : `node server.js`
-- variables d'environnement : `API_FOOTBALL_KEY` (obligatoire), `TIMEZONE` (facultatif)
-
-La clé reste côté serveur, elle n'est jamais visible dans le navigateur.
-
-## Quota de l'API
-
-Le plan gratuit permet 100 requêtes par jour. L'application les économise avec un cache :
-- la liste des matchs d'un jour = 1 requête (cache 5 min)
-- le pronostic d'un match = 1 requête, ouverte seulement au clic (cache 1 h)
-- les meilleurs buteurs d'un championnat = 1 requête (cache 24 h)
-
-Pour un usage intensif ou public, passe à un plan payant.
-
-## Comment sont calculés les pronostics
-
-- Probabilités 1/N/2 et conseil : fournis par l'API (forme, attaque, défense, historique des confrontations).
-- Score probable, buts attendus, +2,5 buts, les deux marquent : modèle de Poisson calculé à partir des moyennes de buts marqués et encaissés (domicile/extérieur).
-- Probabilité de marquer d'un joueur : estimation simple à partir de ses buts par match dans le classement des buteurs.
-
-Ce sont des estimations statistiques, pas des certitudes. Si tu les utilises pour parier, ne mise jamais plus que ce que tu peux te permettre de perdre.
+Foot-EC1Z — Intelligence football (v2)
+Application Node.js/Express qui récupère les rencontres via API-Football et affiche une analyse en deux volets : les prédictions du fournisseur et un modèle statistique EC1Z indépendant basé sur les moyennes de buts domicile/extérieur.
+Nouveautés de cette version
+Interface responsive renommée Foot-EC1Z Intelligence.
+Moteur Poisson indépendant : buts attendus, probabilités 1/N/2, over 1.5/2.5/3.5, under 2.5, BTTS et scores les plus probables.
+Indicateur de couverture des données. Il mesure la disponibilité des statistiques et ne représente pas une probabilité de réussite.
+Comparaison indicative entre la prévision API-Football et le modèle EC1Z.
+Si les données nécessaires manquent, le modèle affiche explicitement son indisponibilité au lieu de fabriquer des valeurs par défaut.
+Validation des identifiants et des dates, délai maximal des requêtes API, endpoint de santé et messages d'erreur plus clairs.
+Clé API conservée côté serveur.
+Installation locale
+Prérequis : Node.js 20.6 ou plus récent.
+```bash
+npm install
+cp env.example .env
+```
+Ajoute ta vraie clé dans `.env`, puis :
+```bash
+npm start
+```
+Ouvre http://localhost:3000.
+Déploiement sur Render
+Runtime : Node
+Build command : `npm install`
+Start command : `npm start`
+Environment variables : `API_FOOTBALL_KEY` (obligatoire), `TIMEZONE` (`Europe/Paris`, facultatif).
+Le dossier `public/` contient le site statique. La clé API ne doit jamais être ajoutée au HTML.
+Endpoints
+`GET /api/health` : état du service et présence de la clé (sans révéler la clé).
+`GET /api/fixtures?date=AAAA-MM-JJ` : matchs d'une date.
+`GET /api/prediction/:fixtureId?league=ID&season=AAAA` : analyse détaillée.
+Limites importantes
+Le modèle Poisson actuel utilise les moyennes de buts de ligue domicile/extérieur exposées par API-Football. Ce n'est pas encore un modèle entraîné sur un historique complet de matchs, et il ne prend pas encore en compte les compositions confirmées, blessures, météo, calendrier, cotes ou mouvements de marché. Les deux moteurs peuvent donc se tromper.
+La couverture des données n'est pas une note de confiance prédictive. Aucune précision de 85 %, 95 % ou 100 % n'est promise. Pour mesurer les performances réelles, il faudra enregistrer chaque prévision avant le coup d'envoi, conserver les probabilités et résultats, puis calculer Brier Score, Log Loss, calibration et ROI sur un échantillon suffisamment grand.
+Les buteurs affichés sont des joueurs à surveiller classés par buts par apparition ; ce classement n'est pas une probabilité individuelle de marquer.
+Respecte les quotas et conditions d'utilisation de ton fournisseur de données. Les limites API dépendent de ton abonnement.
