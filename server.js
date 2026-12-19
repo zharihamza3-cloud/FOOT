@@ -113,6 +113,7 @@ app.get("/api/prediction/:id", async (req, res) => {
     if (!pred) return res.status(404).json({ error: "Pas de pronostic disponible pour ce match." });
 
     let scorers = [];
+    let scorersNote = null;
     try {
       const top = await api("players/topscorers", { league, season }, 86400);
       const ids = [pred.teams.home.id, pred.teams.away.id];
@@ -133,8 +134,11 @@ app.get("/api/prediction/:id", async (req, res) => {
         })
         .sort((a, b) => b.prob - a.prob)
         .slice(0, 8);
-    } catch {
-      /* classement des buteurs indisponible pour cette compétition */
+      if (!scorers.length) scorersNote = "Aucun joueur de ces équipes dans le classement des buteurs de ce championnat.";
+    } catch (e) {
+      scorersNote = /plan|season/i.test(e.message)
+        ? "Buteurs indisponibles : le plan gratuit de l'API ne couvre pas la saison en cours."
+        : "Buteurs indisponibles pour ce championnat.";
     }
 
     res.json({
@@ -146,6 +150,7 @@ app.get("/api/prediction/:id", async (req, res) => {
       comparison: pred.comparison,
       model: poissonModel(pred.teams),
       scorers,
+      scorersNote,
     });
   } catch (e) {
     res.status(502).json({ error: e.message });
@@ -153,3 +158,4 @@ app.get("/api/prediction/:id", async (req, res) => {
 });
 
 app.listen(PORT, () => console.log(`Application prête : http://localhost:${PORT}`));
+
