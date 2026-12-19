@@ -1,198 +1,53 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pronostics foot – tous les matchs du monde</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08111f">
+<title>Foot-EC1Z Intelligence — Analyse football</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --paper:#EDF0F3; --card:#FFFFFF; --ink:#12202F; --muted:#5C6B7B; --rule:#CBD3DC;
-  --home:#1D4E89; --draw:#8A97A6; --away:#C9791B; --good:#1F7A4D;
-  --head:"Barlow Condensed","Arial Narrow",sans-serif; --body:"Barlow",system-ui,sans-serif;
-}
-@media (prefers-color-scheme:dark){
-  :root{--paper:#0F1822; --card:#16222F; --ink:#E7EDF3; --muted:#93A2B2; --rule:#2B3A4A; --home:#5B9BE0; --draw:#6F7E8F; --away:#E5A04B; --good:#4CC38A}
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 var(--body)}
-button,input{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--home);outline-offset:2px}
-header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule);padding:12px 16px}
-.bar{max-width:920px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-h1{font:700 26px/1 var(--head);margin:0 12px 0 0;letter-spacing:.2px}
-.tabs{display:flex;gap:6px;flex-wrap:wrap}
-.tab{border:1px solid var(--rule);background:var(--card);border-radius:6px;padding:6px 12px;cursor:pointer;font-weight:500}
-.tab[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-input[type=date],input[type=search]{border:1px solid var(--rule);background:var(--card);border-radius:6px;padding:6px 10px}
-input[type=search]{flex:1;min-width:160px}
-main{max-width:920px;margin:0 auto;padding:16px}
-.status{color:var(--muted);padding:24px 0;text-align:center}
-.status.err{color:#B3261E}
-.league{margin:0 0 22px}
-.league h2{display:flex;align-items:center;gap:8px;font:600 19px/1.2 var(--head);margin:0 0 6px}
-.league h2 img{width:20px;height:20px;object-fit:contain}
-.league h2 span{color:var(--muted);font-weight:500}
-.match{background:var(--card);border:1px solid var(--rule);border-radius:6px;margin-bottom:6px}
-.row{display:grid;grid-template-columns:56px 1fr auto 1fr auto;align-items:center;gap:10px;padding:10px 12px;width:100%;background:none;border:0;cursor:pointer;text-align:left}
-.time{font:600 18px var(--head);color:var(--muted)}
-.team{display:flex;align-items:center;gap:8px;min-width:0}
-.team.away{justify-content:flex-end;text-align:right}
-.team img{width:22px;height:22px;object-fit:contain;flex:none}
-.team b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.score{font:700 20px var(--head);min-width:54px;text-align:center}
-.live{color:var(--good)}
-.chev{color:var(--muted);transition:transform .15s}
-.match.open .chev{transform:rotate(90deg)}
-.panel{border-top:1px solid var(--rule);padding:14px 12px 16px;display:none}
-.match.open .panel{display:block}
-.probs{display:flex;height:34px;border-radius:5px;overflow:hidden;font:700 16px/34px var(--head);color:#fff;margin:4px 0 6px}
-.probs div{text-align:center;min-width:0;white-space:nowrap}
-.legend{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin-bottom:12px}
-.advice{font-weight:600;margin:0 0 12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 24px;margin-bottom:14px}
-.kpi{border-left:3px solid var(--rule);padding-left:10px}
-.kpi b{display:block;font:700 24px/1.1 var(--head)}
-.kpi small{color:var(--muted)}
-h3{font:600 16px var(--head);margin:14px 0 6px}
-.cmp{display:grid;grid-template-columns:48px 1fr 48px;gap:8px;align-items:center;font-size:14px;margin:4px 0}
-.cmp .l{text-align:left}.cmp .r{text-align:right}
-.cmp .mid{text-align:center;color:var(--muted)}
-.scorers{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 20px;padding:0;margin:0;list-style:none}
-.scorers li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--rule);padding:3px 0;font-size:15px}
-.note{color:var(--muted);font-size:13px;margin-top:12px}
-@media (max-width:560px){
-  .row{grid-template-columns:44px 1fr auto 1fr 14px;gap:6px;padding:10px 8px}
-  .team b{font-size:14px}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{color-scheme:dark;--bg:#08111f;--card:#101d2e;--card2:#14253a;--line:#263a51;--text:#edf4fc;--muted:#91a2b8;--green:#42d9a1;--blue:#5b9cff;--amber:#f5b95c;--font:"DM Sans",system-ui,sans-serif;--display:"Space Grotesk",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -15%,#183456 0,transparent 42%),var(--bg);color:var(--text);font:14px/1.5 var(--font)}button,input{font:inherit}button{cursor:pointer}.shell{max-width:1400px;margin:auto;padding:22px 28px 45px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}.brand{display:flex;gap:12px;align-items:center}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#42e0a4,#168b70);display:grid;place-items:center;color:#061a17;font:700 22px var(--display)}h1{font:700 20px var(--display);margin:0}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.6px;text-transform:uppercase}.live-pill{border:1px solid #285444;background:#102b29;color:#8cebc8;padding:8px 12px;border-radius:10px;font-size:11px;font-weight:700}
+.hero{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:12px 0 22px}.eyebrow{color:var(--green);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase}.hero h2{font:700 clamp(28px,4vw,41px)/1.1 var(--display);letter-spacing:-1.5px;margin:8px 0}.hero p{margin:0;color:var(--muted);max-width:650px}.hero-tag{color:#8cebc8;font-size:11px;border:1px solid #285444;border-radius:10px;padding:10px 12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}.stat,.panel,.match{background:linear-gradient(145deg,#122137,#0f1b2c);border:1px solid var(--line);border-radius:15px}.stat{padding:15px 17px}.stat label{color:var(--muted);font-size:11px}.stat strong{display:block;font:700 25px var(--display);margin:5px 0}.stat small{color:#71849b;font-size:10px}
+.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,.75fr);gap:17px;align-items:start}.panel{padding:17px}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.head h3{font:600 16px var(--display);margin:0}.muted{color:var(--muted);font-size:11px}
+.tabs,.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.tab,.date,.search{border:1px solid var(--line);background:#0b1727;color:var(--muted);padding:8px 11px;border-radius:9px}.tab.active{background:#173d36;border-color:#28785e;color:#a0f4d2}.date{color:var(--text)}.search{flex:1;min-width:170px;color:var(--text)}
+.status{text-align:center;color:var(--muted);padding:25px 8px}.error{color:#ff8585}.league{margin:16px 0}.league h4{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:13px}.league h4 img{width:21px;height:21px;object-fit:contain}.league h4 small{color:var(--muted);font-weight:400}
+.match{overflow:hidden;margin:8px 0;background:#0e1b2c}.match-btn{width:100%;display:grid;grid-template-columns:54px minmax(0,1fr) 52px minmax(0,1fr) 15px;align-items:center;gap:8px;padding:13px 12px;border:0;background:none;color:inherit;text-align:left}.match-btn:hover{background:#15263a}.time{font-size:11px;color:var(--muted);font-weight:700}.team{display:flex;align-items:center;gap:7px;min-width:0;font-weight:600}.team.away{justify-content:flex-end;text-align:right}.team img{width:23px;height:23px;object-fit:contain;flex:none}.team b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.score{text-align:center;font:700 15px var(--display)}.arrow{color:var(--muted)}.match.open .arrow{transform:rotate(90deg)}.match-detail{display:none;border-top:1px solid var(--line);padding:14px}.match.open .match-detail{display:block}
+.advice{font-weight:600;margin:0 0 8px}.probbar{height:12px;display:flex;overflow:hidden;border-radius:20px;background:#24364a;margin:8px 0}.probbar i:nth-child(1){background:var(--blue)}.probbar i:nth-child(2){background:#8292a7}.probbar i:nth-child(3){background:var(--amber)}.prob-labels{display:flex;justify-content:space-between;gap:6px;color:var(--muted);font-size:10px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:13px 0}.metric{background:#0a1625;border:1px solid #1e3045;border-radius:10px;padding:10px}.metric b{display:block;font:700 19px var(--display)}.metric small{font-size:10px;color:var(--muted)}.subhead{font:600 12px var(--display);margin:14px 0 6px}.compare{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;padding:7px 0;border-bottom:1px solid #1e3045;font-size:11px}.compare span:nth-child(2){color:var(--muted)}.compare span:last-child{text-align:right}.note{font-size:10px;color:var(--muted);margin:12px 0 0}.side{display:grid;gap:15px}.insight{background:#0a1727;border:1px solid #1e3045;border-radius:10px;padding:11px;margin-top:8px}.insight b{display:block;font:600 12px var(--display);margin-bottom:3px}.insight p{font-size:10px;color:var(--muted);margin:0}footer{text-align:center;color:#71849b;font-size:10px;margin-top:22px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}}@media(max-width:600px){.shell{padding:15px 11px 30px}.hero{display:block}.hero-tag{display:inline-block;margin-top:12px}.stats{grid-template-columns:repeat(2,1fr);gap:8px}.stat{padding:11px}.stat strong{font-size:21px}.panel{padding:12px}.match-btn{grid-template-columns:39px minmax(0,1fr) 38px minmax(0,1fr) 10px;gap:4px;padding:10px 7px}.team{font-size:10px;gap:4px}.team img{width:19px;height:19px}.time{font-size:9px}.score{font-size:12px}.metrics{grid-template-columns:repeat(2,1fr)}.side{grid-template-columns:1fr}.live-pill{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header>
-  <div class="bar">
-    <h1>Pronostics foot</h1>
-    <div class="tabs" id="tabs"></div>
-    <input type="date" id="date" aria-label="Choisir une date">
-    <input type="search" id="q" placeholder="Équipe, championnat ou pays" aria-label="Filtrer les matchs">
-  </div>
-</header>
-<main id="main"><p class="status">Chargement…</p></main>
-
+<div class="shell">
+<header class="top"><div class="brand"><div class="logo">E</div><div><h1>Foot-EC1Z</h1><small>Football intelligence</small></div></div><span class="live-pill">● MOTEUR EC1Z · ANALYSE</span></header>
+<section class="hero"><div><div class="eyebrow">Plateforme d'analyse &amp; statistiques</div><h2>Comprendre le match.<br>Mesurer les probabilités.</h2><p>Les données API-Football et le modèle statistique indépendant EC1Z réunis dans une interface claire.</p></div><span class="hero-tag">● Données selon disponibilité API</span></section>
+<section class="stats"><div class="stat"><label>Rencontres affichées</label><strong id="statMatches">—</strong><small>Pour la date sélectionnée</small></div><div class="stat"><label>Compétitions</label><strong id="statLeagues">—</strong><small>Dans la liste chargée</small></div><div class="stat"><label>Analyses ouvertes</label><strong id="statAnalyses">0</strong><small>Dans cette session</small></div><div class="stat"><label>Moteur statistique</label><strong style="color:var(--green)">EC1Z</strong><small>Poisson indépendant</small></div></section>
+<div class="layout"><main class="panel"><div class="head"><h3>Rencontres &amp; analyses</h3><span class="muted" id="dateLabel">—</span></div><div class="tabs" id="tabs"><button class="tab active" data-offset="0">Aujourd'hui</button><button class="tab" data-offset="1">Demain</button><button class="tab" data-offset="2">Après-demain</button></div><div class="filters"><input class="date" type="date" id="date" aria-label="Choisir une date"><input class="search" type="search" id="q" placeholder="Rechercher une équipe ou compétition…" aria-label="Filtrer les matchs"></div><div id="main"><p class="status">Chargement des rencontres…</p></div></main>
+<aside class="side"><section class="panel"><div class="head"><h3>Système EC1Z</h3><span class="muted">STATISTIQUE</span></div><div class="insight"><b>Double lecture</b><p>Comparaison indicative de la prévision API-Football avec un modèle de Poisson indépendant.</p></div><div class="insight"><b>Couverture des données</b><p>Mesure la disponibilité des entrées statistiques, pas une probabilité de réussite.</p></div><div class="insight"><b>Transparence</b><p>Si les statistiques manquent, le modèle le signale au lieu d'inventer une valeur.</p></div></section><section class="panel"><div class="head"><h3>Guide de lecture</h3></div><div class="insight"><b>1 / N / 2</b><p>Victoire domicile, nul, victoire extérieur selon le fournisseur.</p></div><div class="insight"><b>xG &amp; score estimé</b><p>Estimations calculées par le modèle EC1Z, pas des scores certains.</p></div><div class="insight"><b>À retenir</b><p>Les probabilités sont indicatives. Aucun taux de réussite n'est garanti.</p></div></section></aside></div>
+<footer>Foot-EC1Z Intelligence · Les estimations statistiques ne sont jamais des certitudes.</footer>
+</div>
 <script>
-const $ = (s) => document.querySelector(s);
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const iso = (d) => d.toLocaleDateString("sv-SE");
-const plus = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return iso(d); };
-
-let current = plus(0), fixtures = [];
-
-const TABS = [["Aujourd’hui", 0], ["Demain", 1], ["Après-demain", 2]];
-function drawTabs() {
-  $("#tabs").innerHTML = TABS.map(([label, n]) =>
-    `<button class="tab" data-d="${plus(n)}" aria-pressed="${plus(n) === current}">${label}</button>`).join("");
-  $("#date").value = current;
-}
-$("#tabs").addEventListener("click", (e) => { const b = e.target.closest(".tab"); if (b) go(b.dataset.d); });
-$("#date").addEventListener("change", (e) => e.target.value && go(e.target.value));
-$("#q").addEventListener("input", render);
-
-async function go(date) {
-  current = date; drawTabs();
-  $("#main").innerHTML = '<p class="status">Chargement des matchs…</p>';
-  try {
-    const r = await fetch("/api/fixtures?date=" + date);
-    const j = await r.json();
-    if (!r.ok) throw new Error(j.error);
-    fixtures = j; render();
-  } catch (e) {
-    $("#main").innerHTML = `<p class="status err">${esc(e.message)}</p>`;
-  }
-}
-
-function render() {
-  const q = $("#q").value.trim().toLowerCase();
-  const list = fixtures.filter((f) => !q || [f.home.name, f.away.name, f.league.name, f.league.country].join(" ").toLowerCase().includes(q));
-  if (!list.length) { $("#main").innerHTML = '<p class="status">Aucun match trouvé pour cette date.</p>'; return; }
-  const groups = {};
-  list.forEach((f) => (groups[f.league.country + "|" + f.league.id] ||= []).push(f));
-  const keys = Object.keys(groups).sort((a, b) => a.localeCompare(b));
-  $("#main").innerHTML = keys.map((k) => {
-    const fs = groups[k].sort((a, b) => a.date.localeCompare(b.date)), L = fs[0].league;
-    return `<section class="league"><h2><img src="${esc(L.logo)}" alt="" loading="lazy">${esc(L.name)} <span>${esc(L.country)}</span></h2>${fs.map(matchHTML).join("")}</section>`;
-  }).join("");
-}
-
-function matchHTML(f) {
-  const started = !["NS", "TBD", "PST", "CANC"].includes(f.status);
-  const live = ["1H", "HT", "2H", "ET", "P", "LIVE"].includes(f.status);
-  const t = new Date(f.date).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
-  const mid = started ? `<span class="score ${live ? "live" : ""}">${f.home.goals ?? 0} – ${f.away.goals ?? 0}</span>` : `<span class="score">vs</span>`;
-  return `<article class="match" data-id="${f.id}" data-league="${f.league.id}" data-season="${f.league.season}">
-    <button class="row" aria-expanded="false">
-      <span class="time ${live ? "live" : ""}">${live ? (f.elapsed ? f.elapsed + "′" : f.status) : f.status === "FT" ? "Fin" : t}</span>
-      <span class="team"><img src="${esc(f.home.logo)}" alt="" loading="lazy"><b>${esc(f.home.name)}</b></span>
-      ${mid}
-      <span class="team away"><b>${esc(f.away.name)}</b><img src="${esc(f.away.logo)}" alt="" loading="lazy"></span>
-      <span class="chev">›</span>
-    </button>
-    <div class="panel"></div>
-  </article>`;
-}
-
-$("#main").addEventListener("click", async (e) => {
-  const btn = e.target.closest(".row"); if (!btn) return;
-  const m = btn.parentElement, panel = m.querySelector(".panel");
-  const open = m.classList.toggle("open");
-  btn.setAttribute("aria-expanded", open);
-  if (!open || panel.dataset.loaded) return;
-  panel.innerHTML = '<p class="status">Calcul du pronostic…</p>';
-  try {
-    const r = await fetch(`/api/prediction/${m.dataset.id}?league=${m.dataset.league}&season=${m.dataset.season}`);
-    const j = await r.json();
-    if (!r.ok) throw new Error(j.error);
-    panel.innerHTML = predHTML(j); panel.dataset.loaded = "1";
-  } catch (err) {
-    panel.innerHTML = `<p class="status err">${esc(err.message)}</p>`;
-  }
-});
-
-const pc = (s) => parseInt(String(s ?? "0"), 10) || 0;
-
-function predHTML(d) {
-  const p = d.predictions, m = d.model, H = d.teams.home, A = d.teams.away;
-  const ph = pc(p.percent.home), pd = pc(p.percent.draw), pa = pc(p.percent.away);
-  const winner = p.winner?.name ? `${esc(p.winner.name)} favori${p.winner.comment ? " (" + esc(p.winner.comment.toLowerCase()) + ")" : ""}` : "Pas de favori net";
-  const labels = { form: "Forme", att: "Attaque", def: "Défense", h2h: "Face-à-face", goals: "Buts", total: "Global" };
-  const cmp = Object.entries(labels).filter(([k]) => d.comparison?.[k]).map(([k, lab]) =>
-    `<div class="cmp"><span class="l">${esc(d.comparison[k].home)}</span><span class="mid">${lab}</span><span class="r">${esc(d.comparison[k].away)}</span></div>`).join("");
-  const sc = (id) => d.scorers.filter((s) => s.teamId === id).slice(0, 4)
-    .map((s) => `<li><span>${esc(s.name)}</span><span>${s.prob} % <small>(${s.goals} buts/${s.apps} m.)</small></span></li>`).join("");
-  return `
-    <p class="advice">${winner}${p.advice ? " — " + esc(p.advice) : ""}</p>
-    <div class="probs" role="img" aria-label="Victoire ${esc(H.name)} ${ph}%, nul ${pd}%, victoire ${esc(A.name)} ${pa}%">
-      <div style="width:${ph}%;background:var(--home)">${ph}%</div>
-      <div style="width:${pd}%;background:var(--draw)">${pd}%</div>
-      <div style="width:${pa}%;background:var(--away)">${pa}%</div>
-    </div>
-    <div class="legend"><span>${esc(H.name)}</span><span>Nul</span><span>${esc(A.name)}</span></div>
-    <div class="grid">
-      <div class="kpi"><b>${m.topScore[0]} – ${m.topScore[1]}</b><small>Score le plus probable (${m.topScoreProb} %)</small></div>
-      <div class="kpi"><b>${m.xgHome} – ${m.xgAway}</b><small>Buts attendus (modèle de Poisson)</small></div>
-      <div class="kpi"><b>${m.over25} %</b><small>Plus de 2,5 buts</small></div>
-      <div class="kpi"><b>${m.btts} %</b><small>Les deux équipes marquent</small></div>
-    </div>
-    ${cmp ? `<h3>Comparaison des équipes</h3>${cmp}` : ""}
-    ${!d.scorers.length && d.scorersNote ? `<h3>Buteurs probables</h3><p class="note">${esc(d.scorersNote)}</p>` : ""}
-    ${d.scorers.length ? `<h3>Buteurs probables — ${esc(H.name)}</h3><ul class="scorers">${sc(H.id) || "<li>Aucun buteur classé</li>"}</ul>
-      <h3>Buteurs probables — ${esc(A.name)}</h3><ul class="scorers">${sc(A.id) || "<li>Aucun buteur classé</li>"}</ul>` : ""}
-    <p class="note">Estimations statistiques, pas des certitudes : le football reste imprévisible. La probabilité de marquer est calculée à partir des buts par match dans le classement des buteurs du championnat.</p>`;
-}
-
-drawTabs(); go(current);
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const iso=d=>d.toLocaleDateString("sv-SE"),day=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+let current=day(0),fixtures=[],opened=0;
+const num=v=>v!==null&&v!==undefined&&v!==""&&Number.isFinite(Number(v))?Number(v):null;
+const percent=v=>num(v)===null?"—":`${Number(v).toFixed(1)} %`;
+function setDate(d){current=d;$("#date").value=d;$("#dateLabel").textContent=new Date(d+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",day(Number(b.dataset.offset))===d))}
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest("[data-offset]");if(b)loadDate(day(Number(b.dataset.offset)))});
+$("#date").addEventListener("change",e=>{if(e.target.value)loadDate(e.target.value)});$("#q").addEventListener("input",render);
+async function loadDate(d){setDate(d);$("#main").innerHTML='<p class="status">Chargement des rencontres…</p>';try{const r=await fetch("/api/fixtures?date="+encodeURIComponent(d));const j=await r.json();if(!r.ok)throw Error(j.error||"Chargement impossible");if(!Array.isArray(j))throw Error("Réponse serveur invalide");fixtures=j;render()}catch(e){$("#main").innerHTML=`<p class="status error">${esc(e.message)}<br><small>Vérifie le serveur et la configuration API-Football.</small></p>`;$("#statMatches").textContent="0";$("#statLeagues").textContent="0"}}
+function render(){const q=$("#q").value.trim().toLowerCase(),list=fixtures.filter(f=>!q||[f.home?.name,f.away?.name,f.league?.name,f.league?.country].join(" ").toLowerCase().includes(q));$("#statMatches").textContent=list.length;$("#statLeagues").textContent=new Set(list.map(f=>f.league?.id)).size;if(!list.length){$("#main").innerHTML='<p class="status">Aucune rencontre trouvée pour cette date.</p>';return}const groups={};list.forEach(f=>{const k=(f.league?.country||"")+"|"+f.league?.id;(groups[k]??=[]).push(f)});$("#main").innerHTML=Object.values(groups).map(fs=>{fs.sort((a,b)=>String(a.date).localeCompare(String(b.date)));const l=fs[0].league||{};return `<section class="league"><h4>${l.logo?`<img src="${esc(l.logo)}" alt="" loading="lazy">`:""}${esc(l.name||"Compétition")} <small>${esc(l.country||"")}</small></h4>${fs.map(matchHTML).join("")}</section>`}).join("")}
+function matchHTML(f){const st=String(f.status||"NS"),live=["1H","HT","2H","ET","P","LIVE"].includes(st),started=!["NS","TBD","PST","CANC"].includes(st),time=f.date?new Date(f.date).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}):"—";return `<article class="match" data-id="${esc(f.id)}" data-league="${esc(f.league?.id)}" data-season="${esc(f.league?.season)}"><button class="match-btn" aria-expanded="false"><span class="time ${live?"live":""}">${live?(f.elapsed?esc(f.elapsed)+"′":esc(st)):st==="FT"?"Terminé":time}</span><span class="team">${f.home?.logo?`<img src="${esc(f.home.logo)}" alt="" loading="lazy">`:""}<b>${esc(f.home?.name||"Domicile")}</b></span><span class="score">${started?`${f.home?.goals??"—"} – ${f.away?.goals??"—"}`:"vs"}</span><span class="team away"><b>${esc(f.away?.name||"Extérieur")}</b>${f.away?.logo?`<img src="${esc(f.away.logo)}" alt="" loading="lazy">`:""}</span><span class="arrow">›</span></button><div class="match-detail"></div></article>`}
+$("#main").addEventListener("click",async e=>{const b=e.target.closest(".match-btn");if(!b)return;const card=b.closest(".match"),box=card.querySelector(".match-detail"),open=card.classList.toggle("open");b.setAttribute("aria-expanded",String(open));if(!open||box.dataset.loaded==="1"||box.dataset.loading==="1")return;box.dataset.loading="1";box.innerHTML='<p class="status">Analyse des données du match…</p>';try{const u=`/api/prediction/${encodeURIComponent(card.dataset.id)}?league=${encodeURIComponent(card.dataset.league)}&season=${encodeURIComponent(card.dataset.season)}`,r=await fetch(u),d=await r.json();if(!r.ok)throw Error(d.error||"Analyse indisponible");box.innerHTML=predictionHTML(d);box.dataset.loaded="1";opened++;$("#statAnalyses").textContent=opened}catch(err){box.innerHTML=`<p class="status error">${esc(err.message)}</p>`}finally{delete box.dataset.loading}});
+function predictionHTML(d){const p=d.predictions||{},m=d.model||{},H=d.teams?.home||{},A=d.teams?.away||{},v=p.percent||{},ph=num(v.home),pd=num(v.draw),pa=num(v.away),provider=[ph,pd,pa].every(x=>x!==null),cmp=d.comparison||{},labels={form:"Forme",att:"Attaque",def:"Défense",h2h:"Face-à-face",goals:"Buts",total:"Global"},comp=Object.entries(labels).filter(([k])=>cmp[k]).map(([k,l])=>`<div class="compare"><span>${esc(cmp[k].home)}</span><span>${l}</span><span>${esc(cmp[k].away)}</span></div>`).join("");let model;if(m.available){const score=Array.isArray(m.topScore)?m.topScore.join(" – "):"—";model=`<div class="metrics"><div class="metric"><b>${esc(score)}</b><small>Score le plus probable · ${percent(m.topScoreProb)}</small></div><div class="metric"><b>${esc(m.xgHome)} – ${esc(m.xgAway)}</b><small>Buts attendus (xG)</small></div><div class="metric"><b>${percent(m.over25)}</b><small>Plus de 2,5 buts</small></div><div class="metric"><b>${percent(m.btts)}</b><small>Les deux équipes marquent</small></div></div><div class="compare"><span>Plus de 1,5 buts</span><span>${percent(m.over15)}</span><span></span></div><div class="compare"><span>Plus de 3,5 buts</span><span>${percent(m.over35)}</span><span></span></div><div class="compare"><span>Moins de 2,5 buts</span><span>${percent(m.under25)}</span><span></span></div><div class="compare"><span>Couverture des données</span><span>${m.dataCoverage??"—"} % · ${esc(m.dataQuality||"")}</span><span></span></div>`}else{model=`<div class="insight"><b>Modèle EC1Z indisponible</b><p>${esc(m.reason||"Statistiques nécessaires indisponibles pour ce match.")}</p></div>`}
+const scorers=Array.isArray(d.scorers)?d.scorers:[];const scorerHTML=scorers.length?`<div class="subhead">Joueurs à surveiller</div>${scorers.map(s=>`<div class="compare"><span>${esc(s.name)}</span><span>${esc(s.goals)} buts</span><span>${esc(s.rate)} but/match</span></div>`).join("")}`:`<p class="note">${esc(d.scorersNote||"Classement des buteurs indisponible.")}</p>`;
+return `<p class="advice">${p.winner?.name?esc(p.winner.name)+" favori":"Pas de favori net communiqué"}${p.advice?" — "+esc(p.advice):""}</p>${provider?`<div class="probbar" aria-label="Probabilités fournisseur"><i style="width:${ph}%"></i><i style="width:${pd}%"></i><i style="width:${pa}%"></i></div><div class="prob-labels"><span>${esc(H.name||"Domicile")} ${percent(ph)}</span><span>Nul ${percent(pd)}</span><span>${esc(A.name||"Extérieur")} ${percent(pa)}</span></div>`:`<p class="note">Probabilités 1/N/2 du fournisseur indisponibles.</p>`}<div class="subhead">Modèle statistique indépendant EC1Z</div>${model}${comp?`<div class="subhead">Comparaison des équipes</div>${comp}`:""}${scorerHTML}<p class="note">Estimations statistiques, jamais des certitudes. La couverture mesure la disponibilité des données, pas la fiabilité garantie du pronostic. Les buteurs sont classés par buts par apparition, et non par probabilité individuelle de marquer.</p>`}
+setDate(current);loadDate(current);
 </script>
 </body>
 </html>
-
