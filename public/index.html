@@ -185,6 +185,7 @@ function predHTML(d) {
       <div class="kpi"><b>${m.btts} %</b><small>Les deux équipes marquent</small></div>
     </div>
     ${cmp ? `<h3>Comparaison des équipes</h3>${cmp}` : ""}
+    ${!d.scorers.length && d.scorersNote ? `<h3>Buteurs probables</h3><p class="note">${esc(d.scorersNote)}</p>` : ""}
     ${d.scorers.length ? `<h3>Buteurs probables — ${esc(H.name)}</h3><ul class="scorers">${sc(H.id) || "<li>Aucun buteur classé</li>"}</ul>
       <h3>Buteurs probables — ${esc(A.name)}</h3><ul class="scorers">${sc(A.id) || "<li>Aucun buteur classé</li>"}</ul>` : ""}
     <p class="note">Estimations statistiques, pas des certitudes : le football reste imprévisible. La probabilité de marquer est calculée à partir des buts par match dans le classement des buteurs du championnat.</p>`;
@@ -194,3 +195,4 @@ drawTabs(); go(current);
 </script>
 </body>
 </html>
+
